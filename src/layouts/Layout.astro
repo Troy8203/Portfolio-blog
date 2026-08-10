@@ -22,6 +22,12 @@ const {
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" sizes="32x32" />
 		<title>{title}</title>
+		<script is:inline>
+			// Anti-flash: aplica el theme guardado antes del primer paint;
+			// sin valor guardado manda el sistema (default/prefersdark de daisyUI).
+			const theme = localStorage.getItem("theme");
+			if (theme) document.documentElement.setAttribute("data-theme", theme);
+		</script>
 	</head>
 	<body class="min-h-dvh antialiased">
 		<slot />

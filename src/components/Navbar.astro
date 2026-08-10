@@ -1,6 +1,7 @@
 ---
 import { Icons } from "./ui/icons/icons";
 import IconUI from "./ui/icons/IconUI.astro";
+import ThemeToggle from "./ThemeToggle.astro";
 ---
 
 <div class="navbar bg-base-100 shadow-sm">
@@ -9,4 +10,5 @@ import IconUI from "./ui/icons/IconUI.astro";
     <IconUI icon={Icons.ASTRO} size={25} color="accent" />
     <IconUI icon={Icons.ASTRO} size={25} color="error" />
     <IconUI icon={Icons.ASTRO} />
+    <ThemeToggle />
 </div>

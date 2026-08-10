@@ -1,0 +1,25 @@
+---
+import { Icons } from "./ui/icons/icons";
+import IconUI from "./ui/icons/IconUI.astro";
+---
+
+<label class="btn btn-ghost btn-circle swap swap-rotate" aria-label="Cambiar theme">
+	<input type="checkbox" class="theme-controller" value="dark" id="theme-toggle" />
+	<IconUI icon={Icons.SUN} size={22} class="swap-off" />
+	<IconUI icon={Icons.MOON} size={22} class="swap-on" />
+</label>
+
+<script>
+	const input = document.getElementById("theme-toggle") as HTMLInputElement;
+	const saved = localStorage.getItem("theme");
+	const system = window.matchMedia("(prefers-color-scheme: dark)").matches
+		? "dark"
+		: "light";
+	input.checked = (saved ?? system) === "dark";
+
+	input.addEventListener("change", () => {
+		const theme = input.checked ? "dark" : "light";
+		document.documentElement.setAttribute("data-theme", theme);
+		localStorage.setItem("theme", theme);
+	});
+</script>
