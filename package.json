@@ -17,6 +17,9 @@
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
+    "@iconify-json/mingcute": "^1.2.8",
+    "@iconify-json/skill-icons": "^1.2.4",
+    "astro-icon": "^1.1.5",
     "daisyui": "^5.7.16"
   }
 }

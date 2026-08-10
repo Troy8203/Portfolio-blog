@@ -1,7 +1,12 @@
 ---
-
+import { Icons } from "./ui/icons/icons";
+import IconUI from "./ui/icons/IconUI.astro";
 ---
 
 <div class="navbar bg-base-100 shadow-sm">
     <a class="btn btn-ghost text-xl">daisyUI</a>
+    <IconUI icon={Icons.ASTRO} size={25} class="btn btn-ghost" />
+    <IconUI icon={Icons.ASTRO} size={25} color="accent" />
+    <IconUI icon={Icons.ASTRO} size={25} color="error" />
+    <IconUI icon={Icons.ASTRO} />
 </div>
