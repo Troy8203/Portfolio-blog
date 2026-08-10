@@ -1,0 +1,9 @@
+@layer utilities {
+    .text-muted {
+        @apply text-base-content/75;
+    }
+
+    .text-disabled {
+        @apply text-base-content/50;
+    }
+}
