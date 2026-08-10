@@ -26,7 +26,12 @@ export enum Icons {
     SUPABASE = "skill-icons:supabase-light",
     TERRAFORM = "skill-icons:terraform-light",
     KUBERNETES = "skill-icons:kubernetes",
-    GITHUB_ACTIONS = "skill-icons:githubactions-light"
+    GITHUB_ACTIONS = "skill-icons:githubactions-light",
+
+    MAIL = "mingcute:mail-fill",
+    GITHUB = "mingcute:github-line",
+    GITLAB = "mingcute:git-lab-line",
+    LINKEDIN = "mingcute:linkedin-fill"
 }
 
 export type IconType = Icons;

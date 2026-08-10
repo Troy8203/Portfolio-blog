@@ -2,18 +2,24 @@
 import Navbar from "../components/Navbar.astro";
 import Layout from "./Layout.astro";
 import { FlickeringGrid } from "../components/animation/FlickeringGrid";
+
+type Props = {
+    class?: string;
+};
+
+const { class: className } = Astro.props;
 ---
 
 <Layout>
     <div
-        class="fixed inset-0 z-0 w-full h-full pointer-events-none text-gray-500"
+        class="fixed inset-0 z-0 w-full h-full pointer-events-none text-gray-500 mask-b-from-20%"
     >
         <FlickeringGrid client:load color="currentColor" squareSize={18} />
     </div>
 
     <div class="relative z-10 flex flex-col min-h-screen w-full">
         <Navbar />
-        <main class="grow">
+        <main class="grow flex flex-col">
             <slot />
         </main>
     </div>

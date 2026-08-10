@@ -1,0 +1,76 @@
+---
+import { Icons } from "./ui/icons/icons";
+import IconUI from "./ui/icons/IconUI.astro";
+
+const socials = [
+    {
+        icon: Icons.MAIL,
+        href: "mailto:troysg8203@gmail.com",
+        label: "Email",
+        hoverClass: "hover:text-red-300",
+    },
+    {
+        icon: Icons.GITHUB,
+        href: "https://github.com/Troy8203",
+        label: "GitHub",
+        hoverClass: "hover:text-base-content",
+    },
+    {
+        icon: Icons.LINKEDIN,
+        href: "https://www.linkedin.com/in/roy-ayala-ruiz/",
+        label: "LinkedIn",
+        hoverClass: "hover:text-[#73b3f2]",
+    },
+];
+---
+
+<section id="hero" class="mx-auto w-full max-w-3xl px-4 pt-10 pb-12">
+    <div
+        class="flex flex-col-reverse items-center gap-8 md:flex-row md:items-start md:justify-between"
+    >
+        <div class="flex flex-col gap-3 text-center md:text-left">
+            <p class="text-lg font-medium text-base-content/80">My name is</p>
+            <h1
+                class="font-bold tracking-tighter sm:text-4xl text-3xl lg:text-5xl"
+            >
+                Roy Ayala
+            </h1>
+            <h2 class="text-xl font-semibold text-base-content/90">
+                Frontend & App Developer
+            </h2>
+            <p class="max-w-150 text-base-content/70 text-md">
+                I am a frontend developer who loves to create beautiful and
+                interactive web applications. I am passionate about using the
+                latest technologies to build modern and responsive web
+                applications.
+            </p>
+            <p class="text-sm text-base-content/50 select-none">
+                #JavaScript #TypeScript #Astro #React
+            </p>
+            <div class="flex justify-center gap-1 md:justify-start">
+                {
+                    socials.map((social) => (
+                        <a
+                            href={social.href}
+                            target="_blank"
+                            rel="me noopener noreferrer"
+                            aria-label={social.label}
+                            class={`btn btn-ghost btn-circle btn-sm text-base-content/60 transition-colors duration-200 ${social.hoverClass}`}
+                        >
+                            <IconUI icon={social.icon} size={22} />
+                        </a>
+                    ))
+                }
+            </div>
+        </div>
+
+        <!-- Imagen con el desvanecido en la parte inferior -->
+        <div class="shrink-0">
+            <img
+                src="https://gndx.dev/gndx.webp"
+                alt="Foto de Roy Ayala"
+                class="w-40 md:w-56 h-auto object-contain mask-[linear-gradient(to_bottom,black_80%,transparent)]"
+            />
+        </div>
+    </div>
+</section>
