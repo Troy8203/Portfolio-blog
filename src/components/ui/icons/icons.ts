@@ -8,6 +8,8 @@ export enum Icons {
     PALETTE = "mingcute:palette-fill",
     ARROW_LEFT = "mingcute:left-line",
     COPY = "mingcute:copy-2-line",
+    HOME = "mingcute:home-2-line",
+    CODE = "mingcute:code-line",
 
     GIT = "skill-icons:git",
     DOCKER = "skill-icons:docker",

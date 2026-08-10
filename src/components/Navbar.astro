@@ -4,11 +4,23 @@ import IconUI from "./ui/icons/IconUI.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 ---
 
-<div class="navbar bg-base-100 shadow-sm">
-    <a class="btn btn-ghost text-xl">daisyUI</a>
-    <IconUI icon={Icons.ASTRO} size={25} class="btn btn-ghost" />
-    <IconUI icon={Icons.ASTRO} size={25} color="accent" />
-    <IconUI icon={Icons.ASTRO} size={25} color="error" />
-    <IconUI icon={Icons.ASTRO} />
-    <ThemeToggle />
+<div class="w-full flex flex-row items-center justify-center absolute top-4">
+    <div
+        class="w-auto flex items-center justify-center rounded-full bg-white/10 backdrop-blur-3xl gap-10 px-2 py-2"
+    >
+        <div>
+            <a href="/" class="btn btn-active btn-circle p-0 h-10 w-10">
+                <IconUI icon={Icons.CODE} size={20} />
+            </a>
+        </div>
+        <nav class="items-center hidden gap-6 md:flex ml-auto">
+            <a href="/" class="nav-link"
+                ><IconUI icon={Icons.HOME} size={20} /></a
+            >
+            <a href="/blog" class="nav-link">Blog</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+        <ThemeToggle />
+    </div>
 </div>

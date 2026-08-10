@@ -3,10 +3,18 @@ import { Icons } from "./ui/icons/icons";
 import IconUI from "./ui/icons/IconUI.astro";
 ---
 
-<label class="btn btn-ghost btn-circle swap swap-rotate" aria-label="Cambiar theme">
-	<input type="checkbox" class="theme-controller" value="dark" id="theme-toggle" />
-	<IconUI icon={Icons.SUN} size={22} class="swap-off" />
-	<IconUI icon={Icons.MOON} size={22} class="swap-on" />
+<label
+	class="btn btn-ghost btn-circle swap swap-rotate p-0 h-10 w-10"
+	aria-label="Cambiar theme"
+>
+	<input
+		type="checkbox"
+		class="theme-controller"
+		value="dark"
+		id="theme-toggle"
+	/>
+	<IconUI icon={Icons.SUN} size={20} class="swap-off" />
+	<IconUI icon={Icons.MOON} size={20} class="swap-on" />
 </label>
 
 <script>

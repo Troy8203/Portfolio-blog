@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @plugin "daisyui";
+@import "./design.css";
 
 
 @plugin "daisyui/theme" {
