@@ -1,10 +1,14 @@
 ---
 import Hero from "../components/Hero.astro";
+import Projects from "../components/Projects.astro";
+import Contact from "../components/Contact.astro";
 import LayoutPage from "../layouts/LayoutPage.astro";
 ---
 
 <LayoutPage>
-	<div class="w-full max-w-3xl mx-auto bg-white/0 mt-24">
+	<div class="w-full pt-24 pb-16 flex flex-col gap-4">
 		<Hero />
+		<Projects />
+		<Contact />
 	</div>
 </LayoutPage>

@@ -1,0 +1,96 @@
+---
+import { Icons } from "./ui/icons/icons";
+import IconUI from "./ui/icons/IconUI.astro";
+import SectionHeader from "./SectionHeader.astro";
+
+const projects = [
+    {
+        title: "Portfolio & Blog",
+        description:
+            "Personal portfolio and blog built from scratch with a minimal, monochrome design and animated background.",
+        icon: Icons.ASTRO_WEB,
+        tech: ["Astro", "Tailwind CSS", "daisyUI", "React"],
+        live: "#",
+        source: "https://github.com/Troy8203",
+    },
+    {
+        title: "Project Two",
+        description:
+            "A short description of the project: what it does, the problem it solves and what makes it interesting.",
+        icon: Icons.REACT,
+        tech: ["React", "TypeScript", "Supabase"],
+        live: "#",
+        source: "#",
+    },
+    {
+        title: "Project Three",
+        description:
+            "A short description of the project: what it does, the problem it solves and what makes it interesting.",
+        icon: Icons.CODE,
+        tech: ["FastAPI", "Docker", "PostgreSQL"],
+        source: "#",
+    },
+];
+---
+
+<section id="projects" class="mx-auto w-full max-w-3xl px-4 py-10 scroll-mt-24">
+    <SectionHeader
+        label="My Projects"
+        title="Check out my latest work"
+        description="I've worked on a variety of projects, from simple websites to complex web applications. Here are a few of my favorites."
+    />
+
+    <div class="mt-8 grid gap-6 sm:grid-cols-2">
+        {
+            projects.map((project) => (
+                <article class="card overflow-hidden rounded-box backdrop-blur-xs border-2 border-neutral">
+                    <figure class="aspect-video border-b border-base-300 bg-base-200">
+                        <IconUI
+                            icon={project.icon}
+                            size={48}
+                            class="text-disabled"
+                        />
+                    </figure>
+                    <div class="card-body gap-2 p-5">
+                        <h3 class="card-title text-lg">{project.title}</h3>
+                        <p class="text-sm text-muted">{project.description}</p>
+                        <div class="flex flex-wrap gap-1">
+                            {project.tech.map((tech) => (
+                                <span class="badge badge-ghost badge-sm">
+                                    {tech}
+                                </span>
+                            ))}
+                        </div>
+                        <div class="card-actions mt-2">
+                            {project.live && (
+                                <a
+                                    class="btn btn-xs"
+                                    href={project.live}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <IconUI
+                                        icon={Icons.EXTERNAL_LINK}
+                                        size={14}
+                                    />
+                                    Live
+                                </a>
+                            )}
+                            {project.source && (
+                                <a
+                                    class="btn btn-ghost btn-xs"
+                                    href={project.source}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <IconUI icon={Icons.GITHUB} size={14} />
+                                    Source
+                                </a>
+                            )}
+                        </div>
+                    </div>
+                </article>
+            ))
+        }
+    </div>
+</section>
