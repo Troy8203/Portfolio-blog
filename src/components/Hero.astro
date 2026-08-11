@@ -1,27 +1,6 @@
 ---
-import { Icons } from "./ui/icons/icons";
 import IconUI from "./ui/icons/IconUI.astro";
-
-const socials = [
-    {
-        icon: Icons.MAIL,
-        href: "mailto:troysg8203@gmail.com",
-        label: "Email",
-        hoverClass: "hover:text-red-300",
-    },
-    {
-        icon: Icons.GITHUB,
-        href: "https://github.com/Troy8203",
-        label: "GitHub",
-        hoverClass: "hover:text-base-content",
-    },
-    {
-        icon: Icons.LINKEDIN,
-        href: "https://www.linkedin.com/in/roy-ayala-ruiz/",
-        label: "LinkedIn",
-        hoverClass: "hover:text-[#73b3f2]",
-    },
-];
+import { socials } from "../data/socials";
 ---
 
 <section id="hero" class="mx-auto w-full max-w-3xl px-4 pt-10 pb-12">
