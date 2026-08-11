@@ -1,0 +1,11 @@
+node_modules
+dist
+.git
+.astro
+.claude
+Dockerfile
+.dockerignore
+deploy.sh
+README.md
+AGENTS.md
+CLAUDE.md

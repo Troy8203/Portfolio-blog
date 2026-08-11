@@ -1,0 +1,28 @@
+---
+import IconUI from "./ui/icons/IconUI.astro";
+import SectionHeader from "./SectionHeader.astro";
+import { stack } from "../data/resume";
+---
+
+<section id="about" class="mx-auto w-full max-w-3xl px-4 py-10 scroll-mt-24">
+    <SectionHeader label="About Me" title="A little bit about me" />
+
+    <p class="mx-auto mt-6 max-w-xl text-center text-muted">
+        I have been working for over
+        <span class="font-semibold text-base-content">
+            3 years as a software developer</span
+        >, focused on frontend and application development — building modern,
+        responsive experiences for the web and mobile.
+    </p>
+
+    <div class="mt-6 flex flex-wrap justify-center gap-2">
+        {
+            stack.map((tech) => (
+                <span class="badge badge-ghost badge-lg gap-1.5 backdrop-blur-xs">
+                    <IconUI icon={tech.icon} size={16} />
+                    {tech.label}
+                </span>
+            ))
+        }
+    </div>
+</section>
