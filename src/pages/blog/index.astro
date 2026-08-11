@@ -1,0 +1,22 @@
+---
+import LayoutPage from "../../layouts/LayoutPage.astro";
+import { Icons } from "../../components/ui/icons/icons";
+import IconUI from "../../components/ui/icons/IconUI.astro";
+---
+
+<LayoutPage
+    title="Blog — Roy Ayala"
+    description="El blog de Roy Ayala está en construcción."
+    class="items-center justify-center"
+>
+    <div
+        class="mx-auto flex w-full max-w-3xl flex-col items-center gap-4 px-4 py-24 text-center"
+    >
+        <IconUI icon={Icons.TOOL} size={64} class="text-disabled" />
+        <h1 class="text-3xl font-bold tracking-tighter sm:text-4xl">Blog</h1>
+        <p class="max-w-md text-muted">
+            We're working on this — posts coming soon.
+        </p>
+        <a href="/" class="nav-link text-sm">Back to home</a>
+    </div>
+</LayoutPage>
