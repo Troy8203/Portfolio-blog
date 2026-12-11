@@ -16,16 +16,16 @@ const t = useTranslations(Astro.currentLocale);
             accentColor="#94a3b8"
             patternScale={2}
             patternDensity={0.66}
-            softness={0}
+            softness={0.18}
             glow={0.9}
-            twinkle={0.25}
-            drift={1.05}
+            twinkle={0.08}
+            drift={0.21}
             hoverEffect="reveal"
             enableRipples={false}
             edgeFade={0}
             pixelSizeJitter={0}
             smoothing={0.23}
-            speed={0.5}
+            speed={0.2}
             driftAngle={30}
             hoverRadius={100}
             rippleSpeed={0.3}
@@ -40,7 +40,10 @@ const t = useTranslations(Astro.currentLocale);
         />
     </div>
     <div class="mx-auto grid max-w-5xl gap-6 p-6 sm:p-8 md:min-h-96 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-        <div class="max-w-lg text-left">
+        <div
+            class="max-w-lg text-left [paint-order:stroke_fill] [-webkit-text-stroke:6px_var(--color-base-100)]
+                text-shadow-[0_0_4px,0_0_8px,0_0_16px,0_4px_32px,0_8px_48px] text-shadow-base-100"
+        >
             <p class="mb-2 text-sm font-medium text-muted">{t(ui.hero.intro)}</p>
             <h1 class="text-4xl leading-none font-semibold tracking-tight sm:text-5xl">
                 Roy Ayala
