@@ -39,7 +39,7 @@ export const ui = {
     languages: { es: "Idiomas", en: "Languages" },
     languageTitle: { es: "Formación en idiomas", en: "Language studies" },
     projectsLabel: { es: "Mis proyectos", en: "My Projects" },
-    projectsTitle: { es: "Proyectos personales", en: "Personal projects" },
+    projectsTitle: { es: "Otros proyectos", en: "Other projects" },
     contactTitle: { es: "Hablemos", en: "Get in Touch" },
     contactForm: {
         message: { es: "Tu mensaje", en: "Your message" },

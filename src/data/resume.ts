@@ -133,6 +133,8 @@ export const experience: TimelineItem[] = [
     },
 ];
 
+const umsa = "Universidad Mayor de San Andrés (UMSA)";
+
 export const education: TimelineItem[] = [
     {
         title: { es: "Bachillerato", en: "High school diploma" },
@@ -141,13 +143,15 @@ export const education: TimelineItem[] = [
     },
     {
         title: { es: "Licenciatura en Informática, mención en Ingeniería en Sistemas", en: "Degree in Computer Science, specialization in Systems Engineering" },
-        subtitle: "Universidad Mayor de San Andrés (UMSA)",
+        subtitle: umsa,
         period: "2019–2026",
         image: "/logos/umsa.png",
     },
     {
         title: { es: "Diplomado en Educación Superior", en: "Diploma in Higher Education" },
+        subtitle: umsa,
         period: "2026",
+        image: "/logos/diplomado-umsa.jpg",
     },
 ];
 
