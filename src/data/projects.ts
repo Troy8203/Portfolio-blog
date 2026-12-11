@@ -1,11 +1,24 @@
+import type { ImageMetadata } from "astro";
 import type { LocalizedText } from "../i18n/ui";
+
+export interface ProjectPreview {
+    image: ImageMetadata;
+    darkImage?: ImageMetadata;
+    alt: LocalizedText;
+    imageWidth?: number;
+    imageHeight?: number;
+    stiffness?: number;
+    damping?: number;
+    tilt?: boolean;
+}
 
 export interface Project {
     title: LocalizedText;
-    description: LocalizedText;
+    description?: LocalizedText;
     year?: string;
     /** Añadir la URL cuando esté lista la ficha del proyecto. */
     href?: string;
+    preview?: ProjectPreview;
 }
 
 export const projects: Project[] = [

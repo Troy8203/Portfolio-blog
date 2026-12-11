@@ -14,6 +14,7 @@ export const ui = {
     home: { es: "Inicio", en: "Home" },
     about: { es: "Sobre mí", en: "About" },
     projects: { es: "Proyectos", en: "Projects" },
+    previewImage: { es: "Ver captura", en: "View screenshot" },
     contact: { es: "Contacto", en: "Contact" },
     theme: { es: "Cambiar tema", en: "Switch theme" },
     switchLanguage: { es: "Cambiar a inglés", en: "Switch to Spanish" },

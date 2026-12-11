@@ -1,6 +1,16 @@
 import type { ImageMetadata } from "astro";
 import diplomadoLogo from "../assets/logos/diplomado-umsa.webp";
 import umsaLogo from "../assets/logos/umsa.webp";
+import codex from "../assets/projects/codex.webp";
+import concordiaLight from "../assets/projects/concordia-light.webp";
+import concordiaDark from "../assets/projects/concordia-dark.webp";
+import galileo from "../assets/projects/galileo.webp";
+import pacsLight from "../assets/projects/pacs-light.webp";
+import pacsDark from "../assets/projects/pacs-dark.webp";
+import hermesLight from "../assets/projects/hermes-light.webp";
+import hermesDark from "../assets/projects/hermes-dark.webp";
+import docsLight from "../assets/projects/sinergya-docs-light.webp";
+import docsDark from "../assets/projects/sinergya-docs-dark.webp";
 import { Icons } from "../components/ui/icons/icons";
 import type { LocalizedText } from "../i18n/ui";
 import type { Project } from "./projects";
@@ -102,10 +112,18 @@ export const experience: TimelineItem[] = [
         projects: [
             {
                 title: "Concordia",
+                preview: {
+                    image: concordiaLight, darkImage: concordiaDark, imageWidth: 320, imageHeight: 130,
+                    alt: { es: "Estadísticas del mes y calendario de asistencia en Concordia.", en: "Monthly attendance statistics and calendar in Concordia." },
+                },
                 description: { es: "Plataforma web y móvil de recursos humanos y control de asistencia.", en: "Web and mobile platform for HR and attendance tracking." },
             },
             {
                 title: "PACS Oncoclinic",
+                preview: {
+                    image: pacsLight, darkImage: pacsDark, imageWidth: 320, imageHeight: 218,
+                    alt: { es: "Muestra de tejido en el visor de microscopía de PACS.", en: "Tissue sample in the PACS microscopy viewer." },
+                },
                 description: { es: "Panel de estudios médicos con visor de imágenes y muestras de patología.", en: "Medical study dashboard with a viewer for imaging and pathology samples." },
             },
             {
@@ -113,15 +131,26 @@ export const experience: TimelineItem[] = [
                 description: { es: "Plataforma de análisis genómico para consultar variantes y biomarcadores.", en: "Genomic analysis platform for reviewing variants and biomarkers." },
             },
             {
-                title: { es: "Galileo y Oncogroup Send Files", en: "Galileo and Oncogroup Send Files" },
-                description: { es: "Aplicaciones móviles para escanear y enviar documentos clínicos.", en: "Mobile apps for scanning and sending clinical documents." },
+                title: "Galileo app",
+                preview: {
+                    image: galileo, imageWidth: 320, imageHeight: 156,
+                    alt: { es: "Pantalla de inicio de Galileo app con la opción de escanear documentos y la lista de actividades recientes.", en: "Galileo app home screen with document scanning and recent activity." },
+                },
             },
             {
                 title: "Codex App",
+                preview: {
+                    image: codex, imageWidth: 320, imageHeight: 156,
+                    alt: { es: "Facturación electrónica en la aplicación móvil Codex.", en: "Electronic invoicing in the Codex mobile app." },
+                },
                 description: { es: "Punto de venta móvil con registro por QR y notificaciones.", en: "Mobile point of sale with QR registration and notifications." },
             },
             {
                 title: "Hermes WA",
+                preview: {
+                    image: hermesLight, darkImage: hermesDark, imageWidth: 320, imageHeight: 180,
+                    alt: { es: "Panel de Hermes WA con accesos a mensajes, chats, anuncios y plantillas.", en: "Hermes WA dashboard with messages, chats, announcements and templates." },
+                },
                 description: { es: "CRM de atención al cliente por WhatsApp.", en: "CRM for customer support over WhatsApp." },
             },
             {
@@ -130,6 +159,10 @@ export const experience: TimelineItem[] = [
             },
             {
                 title: "Sinergya Docs",
+                preview: {
+                    image: docsLight, darkImage: docsDark, imageWidth: 320, imageHeight: 216,
+                    alt: { es: "Catálogo de Sinergya Docs con buscador de manuales por proyecto.", en: "Sinergya Docs catalog with searchable project manuals." },
+                },
                 description: { es: "Portal de manuales con un asistente de consulta por proyecto.", en: "Documentation portal with a project-specific assistant." },
             },
         ],
