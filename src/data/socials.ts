@@ -1,19 +1,22 @@
 import { Icons } from "../components/ui/icons/icons";
+import { ui, type LocalizedText } from "../i18n/ui";
 
 export interface Social {
     icon: Icons;
     href: string;
-    label: string;
+    label: LocalizedText;
     hoverClass: string;
 }
 
+export const email: Social = {
+    icon: Icons.MAIL,
+    href: "mailto:troysg8203@gmail.com",
+    label: ui.email,
+    hoverClass: "hover:text-red-300",
+};
+
 export const socials: Social[] = [
-    {
-        icon: Icons.MAIL,
-        href: "mailto:troysg8203@gmail.com",
-        label: "Email",
-        hoverClass: "hover:text-red-300",
-    },
+    email,
     {
         icon: Icons.GITHUB,
         href: "https://github.com/Troy8203",

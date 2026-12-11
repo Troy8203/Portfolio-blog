@@ -1,19 +1,22 @@
 ---
 import "../styles/globals.css";
+import { ui, useTranslations } from "../i18n/ui";
 
 interface Props {
 	title?: string;
 	description?: string;
 }
 
+const lang = Astro.currentLocale ?? "es";
+const t = useTranslations(lang);
 const {
-	title = "Roy Ayala — Portfolio",
-	description = "Portfolio y blog de Roy Ayala, desarrollador web.",
+	title = `Roy Ayala — ${t(ui.portfolio)}`,
+	description = t(ui.siteDescription),
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -32,7 +35,7 @@ const {
 			sizes="180x180"
 			href="/favicon/apple-touch-icon.png"
 		/>
-		<meta name="apple-mobile-web-app-title" content="Portfolio" />
+		<meta name="apple-mobile-web-app-title" content={t(ui.portfolio)} />
 		<link rel="manifest" href="/favicon/site.webmanifest" />
 		<title>{title}</title>
 		<script is:inline>

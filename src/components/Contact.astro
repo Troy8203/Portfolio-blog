@@ -1,6 +1,9 @@
 ---
 import IconUI from "./ui/icons/IconUI.astro";
-import { socials } from "../data/socials";
+import { email, socials } from "../data/socials";
+import { ui, useTranslations } from "../i18n/ui";
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <section id="contact" class="mx-auto w-full max-w-3xl px-4 py-10 scroll-mt-24">
@@ -10,20 +13,17 @@ import { socials } from "../data/socials";
         <span
             class="badge badge-outline badge-lg absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-base-100 px-4 text-sm font-medium"
         >
-            Contact
+            {t(ui.contact)}
         </span>
 
         <div class="flex flex-col items-center gap-4">
             <h2 class="text-3xl font-bold tracking-tighter sm:text-4xl">
-                Get in Touch
+                {t(ui.contactTitle)}
             </h2>
             <p class="max-w-xl text-muted">
-                Want to chat? Send me an
-                <a href="mailto:troysg8203@gmail.com"
-                    >&nbsp;<span class="link underline-offset-4">email</span
-                    >&nbsp;</a
-                >
-                or reach out on any of these platforms.
+                {t(ui.contactIntro)}
+                <a href={email.href} class="link underline-offset-4">{t(email.label)}</a>
+                {t(ui.contactPlatforms)}
             </p>
             <div class="flex justify-center gap-1">
                 {
@@ -32,7 +32,7 @@ import { socials } from "../data/socials";
                             href={social.href}
                             target="_blank"
                             rel="me noopener noreferrer"
-                            aria-label={social.label}
+                            aria-label={t(social.label)}
                             class={`btn btn-ghost btn-circle btn-sm text-disabled transition-colors duration-200 ${social.hoverClass}`}
                         >
                             <IconUI icon={social.icon} size={22} />

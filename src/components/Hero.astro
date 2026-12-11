@@ -2,6 +2,9 @@
 import IconUI from "./ui/icons/IconUI.astro";
 import HeroLaptop from "./HeroLaptop.astro";
 import { socials } from "../data/socials";
+import { ui, useTranslations } from "../i18n/ui";
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <section id="hero" class="mx-auto w-full max-w-3xl px-4 pt-10 pb-12">
@@ -9,20 +12,17 @@ import { socials } from "../data/socials";
         class="flex flex-col-reverse items-center gap-8 md:flex-row md:items-start md:justify-between"
     >
         <div class="flex flex-col gap-3 text-center md:text-left">
-            <p class="text-lg font-medium text-muted">My name is</p>
+            <p class="text-lg font-medium text-muted">{t(ui.hero.intro)}</p>
             <h1
                 class="font-bold tracking-tighter sm:text-4xl text-3xl lg:text-5xl"
             >
                 Roy Ayala
             </h1>
             <h2 class="text-xl font-semibold text-muted">
-                Frontend & App Developer
+                {t(ui.hero.role)}
             </h2>
             <p class="max-w-150 text-muted text-md">
-                I am a frontend developer who loves to create beautiful and
-                interactive web applications. I am passionate about using the
-                latest technologies to build modern and responsive web
-                applications.
+                {t(ui.hero.bio)}
             </p>
             <p class="text-sm text-disabled select-none">
                 #JavaScript #TypeScript #Astro #React
@@ -34,7 +34,7 @@ import { socials } from "../data/socials";
                             href={social.href}
                             target="_blank"
                             rel="me noopener noreferrer"
-                            aria-label={social.label}
+                            aria-label={t(social.label)}
                             class={`btn btn-ghost btn-circle btn-sm text-disabled transition-colors duration-200 ${social.hoverClass}`}
                         >
                             <IconUI icon={social.icon} size={22} />

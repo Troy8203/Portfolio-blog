@@ -6,6 +6,9 @@ import Projects from "../components/Projects.astro";
 import Contact from "../components/Contact.astro";
 import LayoutPage from "../layouts/LayoutPage.astro";
 import { experience, education } from "../data/resume";
+import { ui, useTranslations } from "../i18n/ui";
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <LayoutPage>
@@ -14,14 +17,14 @@ import { experience, education } from "../data/resume";
 		<About />
 		<TimelineSection
 			id="experience"
-			label="Work Experience"
-			title="Where I've worked"
+			label={t(ui.experience)}
+			title={t(ui.experienceTitle)}
 			items={experience}
 		/>
 		<TimelineSection
 			id="education"
-			label="Education"
-			title="Where I studied"
+			label={t(ui.education)}
+			title={t(ui.educationTitle)}
 			items={education}
 		/>
 		<Projects />

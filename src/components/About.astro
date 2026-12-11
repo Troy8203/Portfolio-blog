@@ -2,17 +2,17 @@
 import IconUI from "./ui/icons/IconUI.astro";
 import SectionHeader from "./SectionHeader.astro";
 import { stack } from "../data/resume";
+import { ui, useTranslations } from "../i18n/ui";
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <section id="about" class="mx-auto w-full max-w-3xl px-4 py-10 scroll-mt-24">
-    <SectionHeader label="About Me" title="A little bit about me" />
+    <SectionHeader label={t(ui.about)} title={t(ui.aboutTitle)} />
 
     <p class="mx-auto mt-6 max-w-xl text-center text-muted">
-        I have been working for over
-        <span class="font-semibold text-base-content">
-            3 years as a software developer</span
-        >, focused on frontend and application development — building modern,
-        responsive experiences for the web and mobile.
+        {t(ui.aboutIntro)} <span class="font-semibold text-base-content">{t(ui.aboutExperience)}</span>.
+        {t(ui.aboutFocus)}
     </p>
 
     <div class="mt-6 flex flex-wrap justify-center gap-2">
