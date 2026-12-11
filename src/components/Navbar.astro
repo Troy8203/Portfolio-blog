@@ -32,8 +32,19 @@ const page = Astro.url.pathname.slice(home.length);
             <a href={`${home}#projects`} class="nav-link">{t(ui.projects)}</a>
             <a href={`${home}#contact`} class="nav-link">{t(ui.contact)}</a>
         </nav>
-        <a href={getRelativeLocaleUrl(otherLang, page)} hreflang={otherLang} lang={otherLang} class="nav-link">
-            {otherLang === "en" ? "English" : "Español"}
+        <a
+            href={getRelativeLocaleUrl(otherLang, page)}
+            hreflang={otherLang}
+            aria-label={`${lang.toUpperCase()}: ${t(ui.switchLanguage)}`}
+            title={t(ui.switchLanguage)}
+            class:list={[
+                "toggle [--size:2rem] text-base-content",
+                { "grid-cols-[1fr_1fr_0fr]": lang === "en" },
+            ]}
+        >
+            <span class="grid place-items-center text-xs leading-none font-bold text-base-100">
+                {lang.toUpperCase()}
+            </span>
         </a>
         <ThemeToggle />
     </div>

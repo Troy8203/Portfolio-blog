@@ -19,6 +19,7 @@ export const ui = {
     projects: { es: "Proyectos", en: "Projects" },
     contact: { es: "Contacto", en: "Contact" },
     theme: { es: "Cambiar tema", en: "Switch theme" },
+    switchLanguage: { es: "Cambiar a inglés", en: "Switch to Spanish" },
     hero: {
         intro: { es: "Me llamo", en: "My name is" },
         role: { es: "Desarrollador frontend y de aplicaciones", en: "Frontend & App Developer" },
