@@ -10,11 +10,13 @@ interface AsciiArtProps {
 	draggable?: boolean;
 	/** Offset of the exposed sides in the drawing's coordinate system. */
 	depth?: number;
+	/** Maximum number of character columns in wave mode. */
+	waveColumns?: number;
 	label?: string;
 	describedBy?: string;
 }
 
-export default function AsciiArt({ polygons, viewBox, draggable = false, depth = 0, label, describedBy }: AsciiArtProps) {
+export default function AsciiArt({ polygons, viewBox, draggable = false, depth = 0, waveColumns, label, describedBy }: AsciiArtProps) {
 	const stageRef = useRef<HTMLDivElement>(null);
 	const patternId = `ascii-${useId()}`;
 	const { view, pieces, waves } = useMemo(() => {
@@ -29,9 +31,9 @@ export default function AsciiArt({ polygons, viewBox, draggable = false, depth =
 		const waves = draggable ? null : waveStencil([
 			...pieces.flatMap(({ sides, color }) => sides.map(points => ({ points, color }))),
 			...pieces,
-		], view);
+		], view, waveColumns);
 		return { view, pieces, waves };
-	}, [polygons, viewBox, draggable, depth]);
+	}, [polygons, viewBox, draggable, depth, waveColumns]);
 
 	const [stack, setStack] = useState<{ source: typeof pieces; order: number[] } | null>(null);
 	const orderedPieces = stack?.source === pieces ? stack.order.map(index => pieces[index]) : pieces;

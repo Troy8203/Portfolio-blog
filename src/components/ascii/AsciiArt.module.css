@@ -9,6 +9,7 @@
 .art[data-draggable][data-painted] canvas { visibility: visible; }
 .art[data-draggable][data-painted] :is(polygon, [data-side]) { fill-opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
-	.art[data-painted]:not([data-draggable]) svg { visibility: hidden; }
+	/* Keep the labelled SVG accessible while the canvas displays its animated counterpart. */
+	.art[data-painted]:not([data-draggable]) svg { opacity: 0; pointer-events: none; }
 	.art[data-painted]:not([data-draggable]) canvas { visibility: visible; }
 }

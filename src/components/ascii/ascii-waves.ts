@@ -24,18 +24,31 @@ function letterAt(col: number, row: number, time: number, pointer: Point | null)
 
 interface InkRun { x: number; y: number; color: string; text: string }
 
-export function waveStencil(faces: readonly AsciiPolygon[], view: ViewBox) {
-	const scale = Math.min(336 / view.width, 340 / view.height);
+export function waveStencil(faces: readonly AsciiPolygon[], view: ViewBox, maxColumns = 56) {
+	if (!Number.isSafeInteger(maxColumns) || maxColumns < 1) throw new Error("waveColumns must be a positive integer.");
+	const maxWidth = maxColumns * cellWidth;
+	const maxHeight = Math.ceil(maxWidth / cellHeight) * cellHeight;
+	const scale = Math.min(maxWidth / view.width, maxHeight / view.height);
 	const cols = Math.max(1, Math.round(view.width * scale / cellWidth));
 	const rows = Math.max(1, Math.round(view.height * scale / cellHeight));
-	const frontFirst = [...faces].reverse();
+	const frontFirst = [...faces].reverse().map(face => {
+		let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
+		for (const [x, y] of face.points) {
+			left = Math.min(left, x);
+			right = Math.max(right, x);
+			top = Math.min(top, y);
+			bottom = Math.max(bottom, y);
+		}
+		return { ...face, left, right, top, bottom };
+	});
 	const runs: InkRun[] = [];
 	for (let row = 0; row < rows; row++) {
 		let run: InkRun | undefined;
 		const y = view.y + (row + .5) / rows * view.height;
+		const rowFaces = frontFirst.filter(face => y >= face.top && y < face.bottom);
 		for (let col = 0; col < cols; col++) {
 			const x = view.x + (col + .5) / cols * view.width;
-			const face = frontFirst.find(({ points }) => containsPoint(points, x, y));
+			const face = rowFaces.find(face => x >= face.left && x < face.right && containsPoint(face.points, x, y));
 			if (!face) {
 				run = undefined;
 				continue;
