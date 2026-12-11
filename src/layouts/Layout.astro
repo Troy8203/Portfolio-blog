@@ -1,5 +1,6 @@
 ---
 import "../styles/globals.css";
+import { profile } from "../data/resume";
 import { ui, useTranslations } from "../i18n/ui";
 
 interface Props {
@@ -10,8 +11,8 @@ interface Props {
 const lang = Astro.currentLocale ?? "es";
 const t = useTranslations(lang);
 const {
-	title = `Roy Ayala — ${t(ui.portfolio)}`,
-	description = t(ui.siteDescription),
+	title = `${profile.name} — ${t(ui.portfolio)}`,
+	description = t(ui.hero.bio),
 } = Astro.props;
 ---
 

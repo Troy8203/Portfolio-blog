@@ -5,7 +5,7 @@ import TimelineSection from "../components/TimelineSection.astro";
 import Projects from "../components/Projects.astro";
 import Contact from "../components/Contact.astro";
 import LayoutPage from "../layouts/LayoutPage.astro";
-import { experience, education } from "../data/resume";
+import { experience, education, languages } from "../data/resume";
 import { ui, useTranslations } from "../i18n/ui";
 
 const t = useTranslations(Astro.currentLocale);
@@ -26,6 +26,13 @@ const t = useTranslations(Astro.currentLocale);
 			label={t(ui.education)}
 			title={t(ui.educationTitle)}
 			items={education}
+			compact
+		/>
+		<TimelineSection
+			id="languages"
+			label={t(ui.languages)}
+			title={t(ui.languageTitle)}
+			items={languages}
 		/>
 		<Projects />
 		<Contact />

@@ -1,6 +1,5 @@
 ---
-import { Icons } from "./ui/icons/icons";
-import IconUI from "./ui/icons/IconUI.astro";
+import ProjectCard from "./ProjectCard.astro";
 import SectionHeader from "./SectionHeader.astro";
 import { projects } from "../data/projects";
 import { ui, useTranslations } from "../i18n/ui";
@@ -12,60 +11,9 @@ const t = useTranslations(Astro.currentLocale);
     <SectionHeader
         label={t(ui.projectsLabel)}
         title={t(ui.projectsTitle)}
-        description={t(ui.projectsIntro)}
     />
 
-    <div class="mt-8 grid gap-6 sm:grid-cols-2">
-        {
-            projects.map((project) => (
-                <article class="card overflow-hidden rounded-box backdrop-blur-xs border-2 border-neutral">
-                    <figure class="aspect-video border-b border-base-300 bg-base-200">
-                        <IconUI
-                            icon={project.icon}
-                            size={48}
-                            class="text-disabled"
-                        />
-                    </figure>
-                    <div class="card-body gap-2 p-5">
-                        <h3 class="card-title text-lg">{t(project.title)}</h3>
-                        <p class="text-sm text-muted">{t(project.description)}</p>
-                        <div class="flex flex-wrap gap-1">
-                            {project.tech.map((tech) => (
-                                <span class="badge badge-ghost badge-sm">
-                                    {tech}
-                                </span>
-                            ))}
-                        </div>
-                        <div class="card-actions mt-2">
-                            {project.live && (
-                                <a
-                                    class="btn btn-xs"
-                                    href={project.live}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    <IconUI
-                                        icon={Icons.EXTERNAL_LINK}
-                                        size={14}
-                                    />
-                                    {t(ui.live)}
-                                </a>
-                            )}
-                            {project.source && (
-                                <a
-                                    class="btn btn-ghost btn-xs"
-                                    href={project.source}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    <IconUI icon={Icons.GITHUB} size={14} />
-                                    {t(ui.source)}
-                                </a>
-                            )}
-                        </div>
-                    </div>
-                </article>
-            ))
-        }
-    </div>
+    <ul class="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+        {projects.map((project) => <li><ProjectCard project={project} /></li>)}
+    </ul>
 </section>

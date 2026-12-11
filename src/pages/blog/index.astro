@@ -4,21 +4,22 @@ import { Icons } from "../../components/ui/icons/icons";
 import IconUI from "../../components/ui/icons/IconUI.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { ui, useTranslations } from "../../i18n/ui";
+import { profile } from "../../data/resume";
 
 const lang = Astro.currentLocale ?? "es";
 const t = useTranslations(lang);
 ---
 
 <LayoutPage
-    title="Blog — Roy Ayala"
-    description={t(ui.blogDescription)}
+    title={`${ui.blog} — ${profile.name}`}
+    description={t(ui.blogComingSoon)}
     class="items-center justify-center"
 >
     <div
         class="mx-auto flex w-full max-w-3xl flex-col items-center gap-4 px-4 py-24 text-center"
     >
         <IconUI icon={Icons.TOOL} size={64} class="text-disabled" />
-        <h1 class="text-3xl font-bold tracking-tighter sm:text-4xl">Blog</h1>
+        <h1 class="text-3xl font-bold tracking-tighter sm:text-4xl">{ui.blog}</h1>
         <p class="max-w-md text-muted">
             {t(ui.blogComingSoon)}
         </p>

@@ -1,0 +1,26 @@
+---
+import type { Project } from "../data/projects";
+import { useTranslations } from "../i18n/ui";
+
+interface Props {
+    project: Project;
+    compact?: boolean;
+}
+
+const { project, compact = false } = Astro.props;
+const t = useTranslations(Astro.currentLocale);
+const Link = project.href ? "a" : "span";
+---
+
+<Link
+    href={project.href}
+    title={compact ? t(project.description) : undefined}
+    class:list={[
+        "text-sm font-medium underline underline-offset-4",
+        project.href ? "hover:decoration-2 focus-visible:outline-2" : "decoration-dotted decoration-base-content/40",
+    ]}
+>
+    {t(project.title)}{project.href && <span aria-hidden="true"> ↗</span>}
+</Link>
+{project.year && <span class="ml-2 font-mono text-xs text-muted">{project.year}</span>}
+<p class={compact ? "sr-only" : "mt-0.5 text-xs leading-relaxed text-muted"}>{t(project.description)}</p>

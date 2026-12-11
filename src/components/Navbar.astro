@@ -28,7 +28,7 @@ const page = Astro.url.pathname.slice(home.length);
                 ><IconUI icon={Icons.HOME} size={20} /></a
             >
             <a href={`${home}#about`} class="nav-link">{t(ui.about)}</a>
-            <a href={getRelativeLocaleUrl(lang, "blog")} class="nav-link">Blog</a>
+            <a href={getRelativeLocaleUrl(lang, "blog")} class="nav-link">{ui.blog}</a>
             <a href={`${home}#projects`} class="nav-link">{t(ui.projects)}</a>
             <a href={`${home}#contact`} class="nav-link">{t(ui.contact)}</a>
         </nav>

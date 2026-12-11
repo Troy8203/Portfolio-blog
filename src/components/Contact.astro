@@ -1,6 +1,7 @@
 ---
 import IconUI from "./ui/icons/IconUI.astro";
-import { email, socials } from "../data/socials";
+import { contact, socials } from "../data/socials";
+import { profile } from "../data/resume";
 import { ui, useTranslations } from "../i18n/ui";
 
 const t = useTranslations(Astro.currentLocale);
@@ -20,22 +21,28 @@ const t = useTranslations(Astro.currentLocale);
             <h2 class="text-3xl font-bold tracking-tighter sm:text-4xl">
                 {t(ui.contactTitle)}
             </h2>
-            <p class="max-w-xl text-muted">
-                {t(ui.contactIntro)}
-                <a href={email.href} class="link underline-offset-4">{t(email.label)}</a>
-                {t(ui.contactPlatforms)}
-            </p>
-            <div class="flex justify-center gap-1">
+            <p class="text-muted">{profile.location}</p>
+            <form action={`mailto:${contact.email}`} method="get" class="grid w-full max-w-md gap-2 text-left">
+                <input type="hidden" name="subject" value={t(ui.contactForm.subject)} />
+                <label for="contact-message" class="text-sm font-medium">{t(ui.contactForm.message)}</label>
+                <textarea id="contact-message" name="body" rows="2" required aria-describedby="contact-hint" class="textarea w-full"></textarea>
+                <p id="contact-hint" class="text-xs text-muted">{t(ui.contactForm.hint)}</p>
+                <button type="submit" class="btn btn-neutral btn-sm mt-1 justify-self-start">
+                    {t(ui.contactForm.submit)}
+                </button>
+            </form>
+            <a href={`mailto:${contact.email}`} class="link text-sm underline-offset-4">{contact.email}</a>
+            <div class="flex flex-wrap justify-center gap-1">
                 {
                     socials.map((social) => (
                         <a
                             href={social.href}
-                            target="_blank"
-                            rel="me noopener noreferrer"
-                            aria-label={t(social.label)}
-                            class={`btn btn-ghost btn-circle btn-sm text-disabled transition-colors duration-200 ${social.hoverClass}`}
+                            target={social.href.startsWith("https:") ? "_blank" : undefined}
+                            rel={social.href.startsWith("https:") ? "me noopener noreferrer" : undefined}
+                            class={`btn btn-ghost btn-sm ${social.hoverClass}`}
                         >
-                            <IconUI icon={social.icon} size={22} />
+                            <IconUI icon={social.icon} size={16} />
+                            {t(social.label)}
                         </a>
                     ))
                 }

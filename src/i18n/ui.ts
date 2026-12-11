@@ -10,10 +10,7 @@ export function useTranslations(locale: string | undefined) {
 
 export const ui = {
     portfolio: { es: "Portafolio", en: "Portfolio" },
-    siteDescription: {
-        es: "Portafolio y blog de Roy Ayala, desarrollador web.",
-        en: "Portfolio and blog of Roy Ayala, web developer.",
-    },
+    blog: "Blog",
     home: { es: "Inicio", en: "Home" },
     about: { es: "Sobre mí", en: "About" },
     projects: { es: "Proyectos", en: "Projects" },
@@ -35,28 +32,23 @@ export const ui = {
         es: "Me especializo en el desarrollo frontend y de aplicaciones para la web y dispositivos móviles.",
         en: "I focus on frontend and application development, building modern, responsive experiences for the web and mobile.",
     },
-    experience: { es: "Experiencia laboral", en: "Work Experience" },
+    experience: { es: "Experiencia profesional", en: "Professional experience" },
     experienceTitle: { es: "Dónde he trabajado", en: "Where I've worked" },
     education: { es: "Formación", en: "Education" },
     educationTitle: { es: "Dónde estudié", en: "Where I studied" },
+    languages: { es: "Idiomas", en: "Languages" },
+    languageTitle: { es: "Formación en idiomas", en: "Language studies" },
     projectsLabel: { es: "Mis proyectos", en: "My Projects" },
-    projectsTitle: { es: "Mis últimos trabajos", en: "Check out my latest work" },
-    projectsIntro: {
-        es: "He trabajado en proyectos que van desde sitios web sencillos hasta aplicaciones complejas. Estos son algunos de mis favoritos.",
-        en: "I've worked on a variety of projects, from simple websites to complex web applications. Here are a few of my favorites.",
-    },
-    live: { es: "Ver sitio", en: "Live" },
-    source: { es: "Código fuente", en: "Source" },
+    projectsTitle: { es: "Proyectos personales", en: "Personal projects" },
     contactTitle: { es: "Hablemos", en: "Get in Touch" },
-    contactIntro: { es: "¿Quieres conversar? Envíame un", en: "Want to chat? Send me an" },
-    email: { es: "correo electrónico", en: "email" },
-    contactPlatforms: {
-        es: "o escríbeme en cualquiera de estas plataformas.",
-        en: "or reach out on any of these platforms.",
-    },
-    blogDescription: {
-        es: "El blog de Roy Ayala está en construcción.",
-        en: "Roy Ayala's blog is under construction.",
+    contactForm: {
+        message: { es: "Tu mensaje", en: "Your message" },
+        subject: { es: "Mensaje desde el portafolio", en: "Message from the portfolio" },
+        submit: { es: "Abrir en mi correo", en: "Open in my email app" },
+        hint: {
+            es: "Podrás revisar y enviar el mensaje desde tu aplicación de correo.",
+            en: "You can review and send the message from your email app.",
+        },
     },
     blogComingSoon: {
         es: "Estoy preparando el blog. Pronto publicaré los primeros artículos.",

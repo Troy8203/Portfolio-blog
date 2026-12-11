@@ -1,6 +1,7 @@
 ---
 import HeroLaptop from "./HeroLaptop.astro";
 import PixelBlast from "./animation/PixelBlast/PixelBlast";
+import { profile } from "../data/resume";
 import { ui, useTranslations } from "../i18n/ui";
 
 const t = useTranslations(Astro.currentLocale);
@@ -46,7 +47,7 @@ const t = useTranslations(Astro.currentLocale);
         >
             <p class="mb-2 text-sm font-medium text-muted">{t(ui.hero.intro)}</p>
             <h1 class="text-4xl leading-none font-semibold tracking-tight sm:text-5xl">
-                Roy Ayala
+                {profile.displayName}
             </h1>
             <h2 class="mt-2 text-xl leading-tight font-medium tracking-tight sm:text-2xl">
                 {t(ui.hero.role)}
@@ -55,7 +56,7 @@ const t = useTranslations(Astro.currentLocale);
                 {t(ui.hero.bio)}
             </p>
             <p class="mt-4 font-mono text-xs text-muted">
-                #JavaScript #TypeScript #Astro #React
+                {profile.tags.map((tag) => `#${tag}`).join(" ")}
             </p>
         </div>
 
