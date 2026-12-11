@@ -1,0 +1,76 @@
+.preview {
+	display: block;
+}
+
+.window {
+	display: block;
+	position: relative;
+	color: #494944;
+	border-radius: 6px;
+	box-shadow: 0 24px 45px -17px #211a174a, 0 3px 8px #211a171a;
+}
+
+.window figure {
+	overflow: hidden;
+	border-radius: inherit;
+	background: white;
+	border: 1px solid #29252212;
+}
+
+.chrome {
+	display: grid;
+	place-items: center;
+	position: relative;
+	min-height: 20px;
+	height: clamp(20px, 1.8vw, 26px);
+	background: #fff;
+}
+
+.address {
+	max-width: 70%;
+	padding: 1px .9rem;
+	background: #f2f1ee;
+	border-radius: 2px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	overflow: hidden;
+	font: 500 clamp(7px, .65vw, 10px)/1.4 ui-monospace, monospace;
+}
+
+.lights {
+	position: absolute;
+	left: 10px;
+	display: flex;
+	gap: 4px;
+}
+
+.lights i {
+	width: 6px;
+	height: 6px;
+	background: #dad9d6;
+	border-radius: 50%;
+}
+
+.window video {
+	display: block;
+	width: 100%;
+	aspect-ratio: 8 / 5;
+	object-fit: cover;
+	background: #121212;
+}
+
+.glare {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	border-radius: inherit;
+	opacity: 0;
+	background: radial-gradient(ellipse at var(--gx, 50%) var(--gy, 50%), #fff4, transparent 60%);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	a.window { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+	.glare { transition: opacity .25s; }
+	.window[data-tilting] .glare { opacity: .65; }
+	:root:active-view-transition .glare { visibility: hidden; }
+}
