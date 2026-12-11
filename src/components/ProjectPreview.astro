@@ -14,7 +14,8 @@ interface Props extends Partial<ProjectPreview> {
 
 const {
     title, href, description, image, darkImage, alt,
-    imageWidth = 250, imageHeight = 100, stiffness = 90, damping = 5, tilt = true,
+    imageWidth = 400, imageHeight = image && Math.round(imageWidth * image.height / image.width),
+    stiffness = 90, damping = 5, tilt = true,
 } = Astro.props;
 const t = useTranslations(Astro.currentLocale);
 const label = `${t(ui.previewImage)}: ${title}`;
@@ -71,9 +72,8 @@ const [light, dark] = await Promise.all([imageSet(image), imageSet(darkImage)]);
     .preview {
         position: fixed;
         margin: auto;
-        width: min(var(--width), calc(100vw - 2rem));
+        width: min(var(--width), calc(100vw - 2rem), calc((100dvh - 2rem) * var(--ratio)));
         height: auto;
-        max-height: calc(100dvh - 2rem);
         aspect-ratio: var(--ratio);
         pointer-events: none;
         background-size: cover;

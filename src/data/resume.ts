@@ -113,7 +113,7 @@ export const experience: TimelineItem[] = [
             {
                 title: "Concordia",
                 preview: {
-                    image: concordiaLight, darkImage: concordiaDark, imageWidth: 320, imageHeight: 130,
+                    image: concordiaLight, darkImage: concordiaDark,
                     alt: { es: "Estadísticas del mes y calendario de asistencia en Concordia.", en: "Monthly attendance statistics and calendar in Concordia." },
                 },
                 description: { es: "Plataforma web y móvil de recursos humanos y control de asistencia.", en: "Web and mobile platform for HR and attendance tracking." },
@@ -121,7 +121,7 @@ export const experience: TimelineItem[] = [
             {
                 title: "PACS Oncoclinic",
                 preview: {
-                    image: pacsLight, darkImage: pacsDark, imageWidth: 320, imageHeight: 218,
+                    image: pacsLight, darkImage: pacsDark,
                     alt: { es: "Muestra de tejido en el visor de microscopía de PACS.", en: "Tissue sample in the PACS microscopy viewer." },
                 },
                 description: { es: "Panel de estudios médicos con visor de imágenes y muestras de patología.", en: "Medical study dashboard with a viewer for imaging and pathology samples." },
@@ -133,14 +133,14 @@ export const experience: TimelineItem[] = [
             {
                 title: "Galileo app",
                 preview: {
-                    image: galileo, imageWidth: 320, imageHeight: 156,
+                    image: galileo,
                     alt: { es: "Pantalla de inicio de Galileo app con la opción de escanear documentos y la lista de actividades recientes.", en: "Galileo app home screen with document scanning and recent activity." },
                 },
             },
             {
                 title: "Codex App",
                 preview: {
-                    image: codex, imageWidth: 320, imageHeight: 156,
+                    image: codex,
                     alt: { es: "Facturación electrónica en la aplicación móvil Codex.", en: "Electronic invoicing in the Codex mobile app." },
                 },
                 description: { es: "Punto de venta móvil con registro por QR y notificaciones.", en: "Mobile point of sale with QR registration and notifications." },
@@ -148,7 +148,7 @@ export const experience: TimelineItem[] = [
             {
                 title: "Hermes WA",
                 preview: {
-                    image: hermesLight, darkImage: hermesDark, imageWidth: 320, imageHeight: 180,
+                    image: hermesLight, darkImage: hermesDark,
                     alt: { es: "Panel de Hermes WA con accesos a mensajes, chats, anuncios y plantillas.", en: "Hermes WA dashboard with messages, chats, announcements and templates." },
                 },
                 description: { es: "CRM de atención al cliente por WhatsApp.", en: "CRM for customer support over WhatsApp." },
@@ -160,7 +160,7 @@ export const experience: TimelineItem[] = [
             {
                 title: "Sinergya Docs",
                 preview: {
-                    image: docsLight, darkImage: docsDark, imageWidth: 320, imageHeight: 216,
+                    image: docsLight, darkImage: docsDark,
                     alt: { es: "Catálogo de Sinergya Docs con buscador de manuales por proyecto.", en: "Sinergya Docs catalog with searchable project manuals." },
                 },
                 description: { es: "Portal de manuales con un asistente de consulta por proyecto.", en: "Documentation portal with a project-specific assistant." },
