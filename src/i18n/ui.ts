@@ -44,7 +44,7 @@ export const ui = {
     contactForm: {
         message: { es: "Tu mensaje", en: "Your message" },
         subject: { es: "Mensaje desde el portafolio", en: "Message from the portfolio" },
-        submit: { es: "Abrir en mi correo", en: "Open in my email app" },
+        submit: { es: "Enviar", en: "Send" },
         hint: {
             es: "Podrás revisar y enviar el mensaje desde tu aplicación de correo.",
             en: "You can review and send the message from your email app.",
