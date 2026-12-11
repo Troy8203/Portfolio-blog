@@ -1,3 +1,6 @@
+import type { ImageMetadata } from "astro";
+import diplomadoLogo from "../assets/logos/diplomado-umsa.webp";
+import umsaLogo from "../assets/logos/umsa.webp";
 import { Icons } from "../components/ui/icons/icons";
 import type { LocalizedText } from "../i18n/ui";
 import type { Project } from "./projects";
@@ -15,7 +18,7 @@ export interface StackItem {
 }
 
 export interface TimelineItem {
-    image?: string;
+    image?: ImageMetadata;
     title: LocalizedText;
     subtitle?: LocalizedText;
     period: LocalizedText;
@@ -145,13 +148,13 @@ export const education: TimelineItem[] = [
         title: { es: "Licenciatura en Informática, mención en Ingeniería en Sistemas", en: "Degree in Computer Science, specialization in Systems Engineering" },
         subtitle: umsa,
         period: "2019–2026",
-        image: "/logos/umsa.png",
+        image: umsaLogo,
     },
     {
         title: { es: "Diplomado en Educación Superior", en: "Diploma in Higher Education" },
         subtitle: umsa,
         period: "2026",
-        image: "/logos/diplomado-umsa.jpg",
+        image: diplomadoLogo,
     },
 ];
 
