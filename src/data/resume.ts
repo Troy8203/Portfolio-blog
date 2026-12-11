@@ -5,8 +5,8 @@ import codex from "../assets/projects/codex.webp";
 import concordiaLight from "../assets/projects/concordia-light.webp";
 import concordiaDark from "../assets/projects/concordia-dark.webp";
 import galileo from "../assets/projects/galileo.webp";
-import pacsLight from "../assets/projects/pacs-light.webp";
-import pacsDark from "../assets/projects/pacs-dark.webp";
+import pacsLight from "../assets/projects/pacs-visor-light.webp";
+import pacsDark from "../assets/projects/pacs-visor-dark.webp";
 import hermesLight from "../assets/projects/hermes-light.webp";
 import hermesDark from "../assets/projects/hermes-dark.webp";
 import docsLight from "../assets/projects/sinergya-docs-light.webp";
@@ -114,7 +114,7 @@ export const experience: TimelineItem[] = [
                 title: "Concordia",
                 preview: {
                     image: concordiaLight, darkImage: concordiaDark,
-                    alt: { es: "Estadísticas del mes y calendario de asistencia en Concordia.", en: "Monthly attendance statistics and calendar in Concordia." },
+                    alt: { es: "Calendario semanal de Concordia con horarios de trabajo y registros de entrada y salida.", en: "Concordia weekly calendar with work schedules and clock-in and clock-out records." },
                 },
                 description: { es: "Plataforma web y móvil de recursos humanos y control de asistencia.", en: "Web and mobile platform for HR and attendance tracking." },
             },
@@ -122,7 +122,7 @@ export const experience: TimelineItem[] = [
                 title: "PACS Oncoclinic",
                 preview: {
                     image: pacsLight, darkImage: pacsDark,
-                    alt: { es: "Muestra de tejido en el visor de microscopía de PACS.", en: "Tissue sample in the PACS microscopy viewer." },
+                    alt: { es: "Visor de microscopía integrado en PACS Oncoclinic con una muestra de tejido y la lista de estudios.", en: "PACS Oncoclinic’s integrated microscopy viewer showing a tissue sample and the study list." },
                 },
                 description: { es: "Panel de estudios médicos con visor de imágenes y muestras de patología.", en: "Medical study dashboard with a viewer for imaging and pathology samples." },
             },
@@ -133,14 +133,14 @@ export const experience: TimelineItem[] = [
             {
                 title: "Galileo app",
                 preview: {
-                    image: galileo,
+                    image: galileo, imageWidth: 400, imageHeight: 195,
                     alt: { es: "Pantalla de inicio de Galileo app con la opción de escanear documentos y la lista de actividades recientes.", en: "Galileo app home screen with document scanning and recent activity." },
                 },
             },
             {
                 title: "Codex App",
                 preview: {
-                    image: codex,
+                    image: codex, imageWidth: 400, imageHeight: 195,
                     alt: { es: "Facturación electrónica en la aplicación móvil Codex.", en: "Electronic invoicing in the Codex mobile app." },
                 },
                 description: { es: "Punto de venta móvil con registro por QR y notificaciones.", en: "Mobile point of sale with QR registration and notifications." },
@@ -149,7 +149,7 @@ export const experience: TimelineItem[] = [
                 title: "Hermes WA",
                 preview: {
                     image: hermesLight, darkImage: hermesDark,
-                    alt: { es: "Panel de Hermes WA con accesos a mensajes, chats, anuncios y plantillas.", en: "Hermes WA dashboard with messages, chats, announcements and templates." },
+                    alt: { es: "Bandeja de chats de Hermes WA con una conversación de WhatsApp abierta y archivos adjuntos.", en: "Hermes WA chat inbox with an open WhatsApp conversation and file attachments." },
                 },
                 description: { es: "CRM de atención al cliente por WhatsApp.", en: "CRM for customer support over WhatsApp." },
             },

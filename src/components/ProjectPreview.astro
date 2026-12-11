@@ -14,7 +14,7 @@ interface Props extends Partial<ProjectPreview> {
 
 const {
     title, href, description, image, darkImage, alt,
-    imageWidth = 400, imageHeight = image && Math.round(imageWidth * image.height / image.width),
+    imageWidth = 400, imageHeight = Math.round(imageWidth * 9 / 16),
     stiffness = 90, damping = 5, tilt = true,
 } = Astro.props;
 const t = useTranslations(Astro.currentLocale);
@@ -26,7 +26,7 @@ const Title = href ? "a" : image ? "button" : "span";
 async function imageSet(src?: ImageMetadata) {
     if (!src) return;
     const { srcSet } = await getImage({
-        src, width: imageWidth, height: imageHeight, densities: [1, 2], format: "webp", quality: 86,
+        src, width: imageWidth, height: imageHeight, fit: "contain", densities: [1, 2], format: "webp", quality: 86,
     });
     const candidates = srcSet.values.map(({ url, descriptor }) => `url("${url}") ${descriptor}`);
     return `image-set(${candidates.join(", ")})`;
@@ -76,7 +76,8 @@ const [light, dark] = await Promise.all([imageSet(image), imageSet(darkImage)]);
         height: auto;
         aspect-ratio: var(--ratio);
         pointer-events: none;
-        background-size: cover;
+        background-size: contain;
+        background-repeat: no-repeat;
         background-position: center;
     }
 
