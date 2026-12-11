@@ -1,57 +1,66 @@
 ---
-import IconUI from "./ui/icons/IconUI.astro";
 import HeroLaptop from "./HeroLaptop.astro";
-import { socials } from "../data/socials";
+import PixelBlast from "./animation/PixelBlast/PixelBlast";
+import { profile } from "../data/resume";
+import { ui, useTranslations } from "../i18n/ui";
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
-<section id="hero" class="mx-auto w-full max-w-3xl px-4 pt-10 pb-12">
-    <div
-        class="flex flex-col-reverse items-center gap-8 md:flex-row md:items-start md:justify-between"
-    >
-        <div class="flex flex-col gap-3 text-center md:text-left">
-            <p class="text-lg font-medium text-muted">My name is</p>
-            <h1
-                class="font-bold tracking-tighter sm:text-4xl text-3xl lg:text-5xl"
-            >
-                Roy Ayala
+<section id="hero" class="relative isolate w-full pt-24">
+    <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden mask-b-from-75% mask-b-to-100% motion-reduce:hidden" aria-hidden="true">
+        <PixelBlast
+            client:visible
+            variant="cross"
+            pixelSize={7}
+            color="#94a3b8"
+            accentColor="#94a3b8"
+            patternScale={2}
+            patternDensity={0.66}
+            softness={0.18}
+            glow={0.9}
+            twinkle={0.08}
+            drift={0.21}
+            hoverEffect="reveal"
+            enableRipples={false}
+            edgeFade={0}
+            pixelSizeJitter={0}
+            smoothing={0.23}
+            speed={0.2}
+            driftAngle={30}
+            hoverRadius={100}
+            rippleSpeed={0.3}
+            rippleThickness={0.1}
+            rippleIntensityScale={1}
+            autoRipple={0}
+            tiltX={0}
+            tiltY={0}
+            intro={false}
+            lightMode={false}
+            dpr={1}
+        />
+    </div>
+    <div class="mx-auto grid max-w-5xl gap-6 p-6 sm:p-8 md:min-h-96 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+        <div
+            class="max-w-lg text-left [paint-order:stroke_fill] [-webkit-text-stroke:6px_var(--color-base-100)]
+                text-shadow-[0_0_4px,0_0_8px,0_0_16px,0_4px_32px,0_8px_48px] text-shadow-base-100"
+        >
+            <p class="mb-2 text-sm font-medium text-muted">{t(ui.hero.intro)}</p>
+            <h1 class="text-4xl leading-none font-semibold tracking-tight sm:text-5xl">
+                {profile.displayName}
             </h1>
-            <h2 class="text-xl font-semibold text-muted">
-                Frontend & App Developer
+            <h2 class="mt-2 text-xl leading-tight font-medium tracking-tight sm:text-2xl">
+                {t(ui.hero.role)}
             </h2>
-            <p class="max-w-150 text-muted text-md">
-                I am a frontend developer who loves to create beautiful and
-                interactive web applications. I am passionate about using the
-                latest technologies to build modern and responsive web
-                applications.
+            <p class="mt-4 max-w-prose text-sm leading-relaxed text-muted">
+                {t(ui.hero.bio)}
             </p>
-            <p class="text-sm text-disabled select-none">
-                #JavaScript #TypeScript #Astro #React
+            <p class="mt-4 font-mono text-xs text-muted">
+                {profile.tags.map((tag) => `#${tag}`).join(" ")}
             </p>
-            <div class="flex justify-center gap-1 md:justify-start">
-                {
-                    socials.map((social) => (
-                        <a
-                            href={social.href}
-                            target="_blank"
-                            rel="me noopener noreferrer"
-                            aria-label={social.label}
-                            class={`btn btn-ghost btn-circle btn-sm text-disabled transition-colors duration-200 ${social.hoverClass}`}
-                        >
-                            <IconUI icon={social.icon} size={22} />
-                        </a>
-                    ))
-                }
-            </div>
         </div>
 
-        <div class="shrink-0">
-            <!--
-            <img
-                src="https://gndx.dev/gndx.webp"
-                alt="Foto de Roy Ayala"
-                class="w-40 md:w-56 h-auto object-contain mask-[linear-gradient(to_bottom,black_80%,transparent)]"
-            />
-            -->
+        <div class="order-first justify-self-end md:order-last md:self-center">
             <HeroLaptop />
         </div>
     </div>

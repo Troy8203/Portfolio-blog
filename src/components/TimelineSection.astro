@@ -1,52 +1,89 @@
 ---
-import IconUI from "./ui/icons/IconUI.astro";
+import { Image } from "astro:assets";
+import ProjectCard from "./ProjectCard.astro";
 import SectionHeader from "./SectionHeader.astro";
 import type { TimelineItem } from "../data/resume";
+import { ui, useTranslations } from "../i18n/ui";
 
 type Props = {
-    id: string;
-    label: string;
-    title: string;
-    items: TimelineItem[];
+  id: string;
+  label: string;
+  title: string;
+  items: TimelineItem[];
+  compact?: boolean;
 };
 
-const { id, label, title, items } = Astro.props;
+const { id, label, title, items, compact = false } = Astro.props;
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <section id={id} class="mx-auto w-full max-w-3xl px-4 py-10 scroll-mt-24">
-    <SectionHeader label={label} title={title} />
+  <SectionHeader label={label} title={title} />
 
-    <ul class="mt-8 flex flex-col gap-4">
-        {
-            items.map((item) => (
-                <li class="flex items-center gap-4 rounded-box border-2 border-neutral p-4 backdrop-blur-xs">
-                    <span class="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-base-300 bg-base-200">
-                        {item.image ? (
-                            <img
-                                src={item.image}
-                                alt={item.title}
-                                class="size-full object-contain p-1.5"
-                                loading="lazy"
-                            />
-                        ) : (
-                            item.icon && (
-                                <IconUI
-                                    icon={item.icon}
-                                    size={22}
-                                    class="text-disabled"
-                                />
-                            )
-                        )}
-                    </span>
-                    <div class="flex flex-col">
-                        <h3 class="font-semibold">{item.title}</h3>
-                        <p class="text-sm text-muted">{item.subtitle}</p>
-                    </div>
-                    <span class="ml-auto text-xs text-muted whitespace-nowrap">
-                        {item.period}
-                    </span>
-                </li>
-            ))
-        }
-    </ul>
+  <ol class="mt-8">
+    {items.toReversed().map((item) => (
+      <li
+        class:list={[
+          "relative pl-7 last:pb-0 before:absolute before:left-1.5 before:top-2 before:-bottom-2 before:w-px before:bg-base-content/25 last:before:hidden",
+          compact ? "pb-4 sm:grid sm:grid-cols-[6rem_1fr] sm:gap-x-3" : "pb-8",
+        ]}
+      >
+        <span
+          aria-hidden="true"
+          class="absolute top-1.5 left-0 size-3 rounded-full border-2 border-base-content bg-base-100"
+        ></span>
+        <p class="font-mono text-xs leading-6 text-muted">{t(item.period)}</p>
+        <div
+          class:list={[
+            "items-center gap-3",
+            compact ? "grid grid-cols-[2rem_minmax(0,1fr)]" : "mt-1 flex",
+          ]}
+        >
+          {item.image && (
+            <Image
+              src={item.image}
+              alt=""
+              width={32}
+              height={32}
+              fit="contain"
+              densities={[1, 2, 3]}
+              format="webp"
+              class="size-8 shrink-0 object-contain rounded"
+              loading="lazy"
+            />
+          )}
+          <div class:list={[compact && "col-start-2"]}>
+            <h3
+              class:list={[
+                "font-semibold",
+                compact ? "text-sm leading-6" : "text-lg",
+              ]}
+            >
+              {t(item.title)}
+            </h3>
+            {item.subtitle && (
+              <p class="text-sm font-medium">{t(item.subtitle)}</p>
+            )}
+          </div>
+        </div>
+        {item.description && (
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            {t(item.description)}
+          </p>
+        )}
+        {item.projects && item.projects.length > 0 && (
+          <ul
+            aria-label={t(ui.projects)}
+            class="mt-2 flex flex-wrap gap-x-4 gap-y-1"
+          >
+            {item.projects.map((project) => (
+              <li>
+                <ProjectCard project={project} compact />
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ol>
 </section>

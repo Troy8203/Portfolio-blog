@@ -1,45 +1,72 @@
 ---
 import IconUI from "./ui/icons/IconUI.astro";
-import { socials } from "../data/socials";
+import { contact, socials } from "../data/socials";
+import { profile } from "../data/resume";
+import { ui, useTranslations } from "../i18n/ui";
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <section id="contact" class="mx-auto w-full max-w-3xl px-4 py-10 scroll-mt-24">
-    <div
-        class="relative rounded-box backdrop-blur-sm border-2 border-neutral p-8 pt-10 text-center"
-    >
-        <span
-            class="badge badge-outline badge-lg absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-base-100 px-4 text-sm font-medium"
-        >
-            Contact
-        </span>
+  <div class="relative rounded-box backdrop-blur-sm border-2 border-neutral p-8 pt-10 text-center">
+    <span class="badge badge-outline badge-lg absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-base-100 px-4 text-sm font-medium">
+      {t(ui.contact)}
+    </span>
 
-        <div class="flex flex-col items-center gap-4">
-            <h2 class="text-3xl font-bold tracking-tighter sm:text-4xl">
-                Get in Touch
-            </h2>
-            <p class="max-w-xl text-muted">
-                Want to chat? Send me an
-                <a href="mailto:troysg8203@gmail.com"
-                    >&nbsp;<span class="link underline-offset-4">email</span
-                    >&nbsp;</a
-                >
-                or reach out on any of these platforms.
-            </p>
-            <div class="flex justify-center gap-1">
-                {
-                    socials.map((social) => (
-                        <a
-                            href={social.href}
-                            target="_blank"
-                            rel="me noopener noreferrer"
-                            aria-label={social.label}
-                            class={`btn btn-ghost btn-circle btn-sm text-disabled transition-colors duration-200 ${social.hoverClass}`}
-                        >
-                            <IconUI icon={social.icon} size={22} />
-                        </a>
-                    ))
-                }
-            </div>
-        </div>
+    <div class="flex flex-col items-center gap-4">
+      <h2 class="text-3xl font-bold tracking-tighter sm:text-4xl">
+        {t(ui.contactTitle)}
+      </h2>
+      <form
+        action={`mailto:${contact.email}`}
+        method="get"
+        class="grid w-full max-w-md gap-2 text-left"
+      >
+        <input type="hidden" name="subject" value={t(ui.contactForm.subject)} />
+        <label for="contact-message" class="text-sm font-medium">
+          {t(ui.contactForm.message)}
+        </label>
+        <p id="contact-hint" class="text-xs text-muted">
+          {t(ui.contactForm.hint)}
+        </p>
+        <textarea
+          id="contact-message"
+          name="body"
+          rows="2"
+          required
+          aria-describedby="contact-hint"
+          class="textarea w-full"
+        ></textarea>
+        <button
+          type="submit"
+          class="btn btn-neutral btn-sm mt-1 justify-self-start w-full max-w-2xs mx-auto"
+        >
+          {t(ui.contactForm.submit)}
+        </button>
+      </form>
+      <a
+        href={`mailto:${contact.email}`}
+        class="link text-sm underline-offset-4"
+      >
+        {contact.email}
+      </a>
+      <div class="flex flex-wrap justify-center gap-1">
+        {socials.map((social) => (
+          <a
+            href={social.href}
+            target={social.href.startsWith("https:") ? "_blank" : undefined}
+            rel={
+              social.href.startsWith("https:")
+                ? "me noopener noreferrer"
+                : undefined
+            }
+            class={`btn btn-ghost btn-sm ${social.hoverClass}`}
+          >
+            <IconUI icon={social.icon} size={16} />
+            {t(social.label)}
+          </a>
+        ))}
+      </div>
     </div>
+  </div>
 </section>

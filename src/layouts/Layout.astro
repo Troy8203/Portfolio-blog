@@ -1,38 +1,41 @@
 ---
 import "../styles/globals.css";
+import { profile } from "../data/resume";
+import { ui, useTranslations } from "../i18n/ui";
 
 interface Props {
 	title?: string;
 	description?: string;
 }
 
+const lang = Astro.currentLocale ?? "es";
+const t = useTranslations(lang);
 const {
-	title = "Roy Ayala — Portfolio",
-	description = "Portfolio y blog de Roy Ayala, desarrollador web.",
+	title = `${profile.name} — ${t(ui.portfolio)}`,
+	description = t(ui.hero.bio),
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content={description} />
 		<meta name="generator" content={Astro.generator} />
+		<link rel="shortcut icon" href="/favicon/favicon.ico" />
 		<link
 			rel="icon"
-			type="image/png"
-			href="/favicon/favicon-96x96.png"
+			type="image/webp"
+			href="/favicon/favicon-96x96.webp"
 			sizes="96x96"
 		/>
-		<link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
-		<link rel="shortcut icon" href="/favicon/favicon.ico" />
 		<link
 			rel="apple-touch-icon"
 			sizes="180x180"
 			href="/favicon/apple-touch-icon.png"
 		/>
-		<meta name="apple-mobile-web-app-title" content="Portfolio" />
+		<meta name="apple-mobile-web-app-title" content={t(ui.portfolio)} />
 		<link rel="manifest" href="/favicon/site.webmanifest" />
 		<title>{title}</title>
 		<script is:inline>

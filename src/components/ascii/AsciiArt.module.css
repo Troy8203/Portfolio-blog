@@ -1,0 +1,15 @@
+.art { position: relative; }
+.art svg, .art canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.art text { white-space: pre; }
+.art canvas { pointer-events: none; visibility: hidden; }
+.art[data-draggable] svg { touch-action: none; user-select: none; }
+.art :is(polygon, [data-side]) { cursor: grab; }
+.art :is(polygon, [data-side]):active { cursor: grabbing; }
+.art polygon:focus-visible { outline: none; stroke: var(--ink, currentColor); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.art[data-draggable][data-painted] canvas { visibility: visible; }
+.art[data-draggable][data-painted] :is(polygon, [data-side]) { fill-opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+	/* Keep the labelled SVG accessible while the canvas displays its animated counterpart. */
+	.art[data-painted]:not([data-draggable]) svg { opacity: 0; pointer-events: none; }
+	.art[data-painted]:not([data-draggable]) canvas { visibility: visible; }
+}

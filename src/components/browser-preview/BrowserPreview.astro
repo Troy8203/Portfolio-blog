@@ -1,0 +1,57 @@
+---
+import styles from "./BrowserPreview.module.css";
+
+interface Props {
+	title: string;
+	url: string;
+	src: string;
+	poster?: string;
+	href?: string;
+	transitionName?: string;
+}
+
+const { title, url, src, poster, href, transitionName } = Astro.props;
+const Frame = href ? "a" : "div";
+---
+
+<browser-preview class={styles.preview}>
+	<Frame
+		class={styles.window}
+		href={href}
+		aria-label={href ? `Ver ficha de ${title}` : undefined}
+		style={{ "view-transition-name": transitionName }}
+	>
+		<figure>
+			<figcaption class={styles.chrome}>
+				<span class={styles.lights} aria-hidden="true"><i></i><i></i><i></i></span>
+				<span class={styles.address}>{new URL(url, Astro.url).hostname}</span>
+			</figcaption>
+			<video src={src} poster={poster} muted loop playsinline preload="none"
+				controls={!href} aria-label={`Recorrido por ${title}`}></video>
+			{href && <span class={styles.glare} aria-hidden="true"></span>}
+		</figure>
+	</Frame>
+</browser-preview>
+
+<script>
+	import { mountPlayback } from "./playback";
+	import { mountTilt } from "./tilt";
+
+	class BrowserPreview extends HTMLElement {
+		private listeners?: AbortController;
+
+		connectedCallback() {
+			this.listeners = new AbortController();
+			const { signal } = this.listeners;
+			mountPlayback(this.querySelector("video")!, signal);
+			const link = this.querySelector("a");
+			if (link) mountTilt(this.closest<HTMLElement>("[data-preview-surface]") ?? this, link, signal);
+		}
+
+		disconnectedCallback() {
+			this.listeners?.abort();
+		}
+	}
+
+	customElements.define("browser-preview", BrowserPreview);
+</script>

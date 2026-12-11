@@ -29,9 +29,9 @@
     --color-warning-content: oklch(27% 0.077 45.635);
     --color-error: oklch(88% 0.062 18.334);
     --color-error-content: oklch(25% 0.092 26.042);
-    --radius-selector: 2rem;
-    --radius-field: 2rem;
-    --radius-box: 2rem;
+    --radius-selector: 1.2rem;
+    --radius-field: 1rem;
+    --radius-box: 0.8rem;
     --size-selector: 0.25rem;
     --size-field: 0.28125rem;
     --border: 1px;
@@ -66,9 +66,9 @@
     --color-warning-content: oklch(92% 0.12 95.746);
     --color-error: oklch(25% 0.092 26.042);
     --color-error-content: oklch(88% 0.062 18.334);
-    --radius-selector: 2rem;
-    --radius-field: 2rem;
-    --radius-box: 2rem;
+    --radius-selector: 1.2rem;
+    --radius-field: 1rem;
+    --radius-box: 0.8rem;
     --size-selector: 0.25rem;
     --size-field: 0.28125rem;
     --border: 1px;

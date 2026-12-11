@@ -11,6 +11,7 @@ export enum Icons {
     HOME = "mingcute:home-2-line",
     CODE = "mingcute:code-line",
     EXTERNAL_LINK = "mingcute:external-link-line",
+    IMAGE = "mingcute:pic-line",
     TOOL = "mingcute:tool-line",
 
     GIT = "skill-icons:git",

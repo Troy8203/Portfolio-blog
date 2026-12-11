@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Personal portfolio/blog built with Astro 7 and Tailwind CSS 4. The `feat/new-design` branch is a from-scratch rebuild of the site (fresh Astro starter); older commits on other branches belong to the previous design.
 
-Package manager is **pnpm** (requires Node >= 22.12).
+Package manager is **pnpm**; the project requires Node >= 22.23.4.
 
 ## Commands
 
