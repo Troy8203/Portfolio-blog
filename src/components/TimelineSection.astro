@@ -17,15 +17,15 @@ const { id, label, title, items, compact = false } = Astro.props;
 const t = useTranslations(Astro.currentLocale);
 ---
 
-<section id={id} class="mx-auto w-full max-w-3xl px-4 py-10 scroll-mt-24">
+<section id={id} class="mx-auto w-full max-w-3xl px-4 py-6 sm:py-8 scroll-mt-24">
   <SectionHeader label={label} title={title} />
 
-  <ol class="mt-8">
+  <ol class="mt-6">
     {items.toReversed().map((item) => (
       <li
         class:list={[
           "relative pl-7 last:pb-0 before:absolute before:left-1.5 before:top-2 before:-bottom-2 before:w-px before:bg-base-content/25 last:before:hidden",
-          compact ? "pb-4 sm:grid sm:grid-cols-[6rem_1fr] sm:gap-x-3" : "pb-8",
+          compact ? "pb-3 sm:grid sm:grid-cols-[6rem_1fr] sm:gap-x-3" : "pb-6",
         ]}
       >
         <span

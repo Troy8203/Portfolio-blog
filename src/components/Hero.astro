@@ -7,7 +7,7 @@ import { ui, useTranslations } from "../i18n/ui";
 const t = useTranslations(Astro.currentLocale);
 ---
 
-<section id="hero" class="relative isolate w-full pt-24">
+<section id="hero" class="relative isolate w-full pt-20">
     <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden mask-b-from-75% mask-b-to-100% motion-reduce:hidden" aria-hidden="true">
         <PixelBlast
             client:visible
@@ -40,7 +40,7 @@ const t = useTranslations(Astro.currentLocale);
             dpr={1}
         />
     </div>
-    <div class="mx-auto grid max-w-5xl gap-6 p-6 sm:p-8 md:min-h-96 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+    <div class="mx-auto grid max-w-3xl gap-4 px-4 py-6 md:min-h-80 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
         <div
             class="max-w-lg text-left [paint-order:stroke_fill] [-webkit-text-stroke:6px_var(--color-base-100)]
                 text-shadow-[0_0_4px,0_0_8px,0_0_16px,0_4px_32px,0_8px_48px] text-shadow-base-100"

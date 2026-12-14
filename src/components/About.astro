@@ -7,15 +7,15 @@ import { ui, useTranslations } from "../i18n/ui";
 const t = useTranslations(Astro.currentLocale);
 ---
 
-<section id="about" class="mx-auto w-full max-w-3xl px-4 py-10 scroll-mt-24">
+<section id="about" class="mx-auto w-full max-w-3xl px-4 py-6 sm:py-8 scroll-mt-24">
     <SectionHeader label={t(ui.about)} title={t(ui.aboutTitle)} />
 
-    <p class="mx-auto mt-6 max-w-xl text-center text-muted">
-        {t(ui.aboutIntro)} <span class="font-semibold text-base-content">{t(ui.aboutExperience)}</span>.
+    <p class="mx-auto mt-4 max-w-xl text-center text-muted">
+        {t(ui.aboutIntro)} <span class="font-semibold text-base-content">{t(ui.aboutExperience)}</span>.{" "}
         {t(ui.aboutFocus)}
     </p>
 
-    <div class="mt-6 flex flex-wrap justify-center gap-2">
+    <div class="mt-4 flex flex-wrap justify-center gap-1.5">
         {
             stack.map((tech) => (
                 <span class="badge badge-ghost badge-lg gap-1.5 backdrop-blur-xs">
