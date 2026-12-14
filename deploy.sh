@@ -17,9 +17,6 @@ TAG="${1:-latest}"
 
 IMAGE="$DOCKER_USER/$IMAGE_NAME"
 
-echo "==> Login en Docker Hub ($DOCKER_USER)"
-docker login -u "$DOCKER_USER"
-
 echo "==> Build limpio: $IMAGE:$TAG"
 docker build --pull --no-cache -t "$IMAGE:$TAG" .
 
